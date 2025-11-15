@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+
+    <title>Mission 3 - Rapport SAE</title>
+</head>
+<body>
+
+<header>
+    <nav>
+        <div class="menu">
+            <div class="entete">
+                <span>SAE_S1.04</span>
+            </div>
+            <a href="accueil.html">Accueil</a>
+            <a href="mission1.html">Mission 1</a>
+            <a href="mission2.html">Mission 2</a>
+            <a href="mission3.html">Mission 3</a>
+            <a href="conclusion.html">Conclusion</a>
+        </div>
+    </nav>
+</header>
+
+<aside class="menu-lateral-page">
+    <h3>Navigation Mission 3</h3>
+    <ul>
+        <li><a href="#contexte-m3">Contexte</a></li>
+        <li><a href="#requetes-sql">Requêtes (SQL)</a></li>
+        <li><a href="#indicateur-yassa">Indicateur Yassa</a></li>
+        <li><a href="#indicateur-rui">Indicateur Rui</a></li>
+        <li><a href="#indicateur-razvan">Indicateur Razvan</a></li>
+        <li><a href="#indicateur-dario">Indicateur Dario</a></li>
+    </ul>
+</aside>
+
+<main>
+    <section>
+        <h1 class="titre-principal" id="contexte-m3">Mission 3</h1>
+        <p class="textes">
+            Contexte: L’objectif de cette troisième et dernière mission est d’exploiter la base
+            de données de l’entreprise KDou pour produire des indicateurs calculés
+            pertinents.
+            La base est dans une nouvelle version suite à l’intégration d’évolution
+            devant améliorer son exploitation.
+        </p>
+    </section>
+
+    <section id="section-requetes">
+        <h2 class="titres-secondaires" id="requetes-sql">Requêtes SQL</h2>
+
+        <h3>Requête 1</h3>
+        <img src="image/Requete1.1.jpg" alt="Image Requête 1" class="image-rapport">
+        <img src="image/Requete1.2.jpg" alt="Image Requête 1" class="image-rapport">
+        <img src="image/Resultat1.2.jpg" alt="Image Requête 1" class="image-rapport">
+
+        <hr>
+        <h3>Requête 2</h3>
+        <img src="image/Requete2.jpg" alt="Image Requête 2" class="image-rapport">
+
+        <hr>
+        <h3>Requête 3</h3>
+        <img src="image/Requete3.jpg" alt="Image Requête 3" class="image-rapport">
+        <img src="image/Requete3.1.jpg" alt="Image Requête 3" class="image-rapport">
+
+        <hr>
+        <h3>Requête 4</h3>
+        <img src="image/Requete4.1.jpg" alt="Image Requête 4" class="image-rapport">
+        <img src="image/Resultat4.1.jpg" alt="Image Requête 4" class="image-rapport">
+        <img src="image/Requete4.2.jpg" alt="Image Requête 4" class="image-rapport">
+    </section>
+
+    <hr>
+
+    <section>
+        <h2 class="titres-secondaires" id="indicateurs">Les Indicateurs</h2>
+
+        <h3 id="indicateur-yassa">Indicateur Yassa : Risques pour la santé associés à la consommation de viande</h3>
+        <pre>
+            <code>
+                SELECT SUM(DetailCommande.Quantité) AS TotalQuantitéViande
+                FROM (Categorie INNER JOIN Produit ON Categorie.CodeCateg = Produit.CodeCateg)
+                INNER JOIN DetailCommande ON Produit.RefProd = DetailCommande.[Réf produit]
+                WHERE Categorie.CodeCateg = 6;</code>
+        </pre>
+        <img src="image/ResultatYassa.png" alt="Résultat Indicateur Yassa" class="image-rapport">
+        <p class="textes">
+            Cette requete a pour but d'afficher tout les produits de type viande vendu.
+            Pour nous cette requete est importante pour le respect de l'environnement, en effet, la surconsommation de viandes
+            est un problème depuis quelques années, c'est pour ça que Kdou doit faire attention a la quantité de viandes qu'elle génère.
+            De plus, la production de viandes ça implique des émissions de gaz a effet de serre et une grande consommation d'eau et de terre agricole.
+        </p>
+
+        <hr>
+
+        <h3 id="indicateur-rui">Indicateur Rui : Effets nocifs des boissons sur la santé</h3>
+        <pre>
+            <code>
+                SELECT SUM(DetailCommande.Quantité) AS TotalQuantitéBoissons
+                FROM (Categorie INNER JOIN Produit ON Categorie.CodeCateg = Produit.CodeCateg)
+                INNER JOIN DetailCommande ON Produit.RefProd = DetailCommande.[Réf produit]
+                WHERE Categorie.CodeCateg = 1;</code>
+        </pre>
+        <img src="image/ResultatZhu.png" alt="Résultat Indicateur Rui" class="image-rapport">
+        <p class="textes">
+            Cette requête a pour but d’afficher tous les produits de type boisson vendus.
+            Pour nous, cette requête est importante dans une optique de santé publique et de développement durable.
+            En effet, la consommation excessive de boissons sucrées ou fortement transformées peut avoir des impacts négatifs sur la santé, tels que l’obésité ou le diabète.
+            C’est pourquoi Kdou doit prêter attention à la variété et à la quantité de boissons qu’elle propose.
+            De plus, la production et le conditionnement des boissons, notamment en bouteilles plastiques, entraînent une consommation importante d’eau et génèrent des déchets polluants.
+            Ainsi, surveiller la vente de boissons permet à Kdou de mieux contrôler son impact environnemental tout en encourageant des choix de consommation plus responsables.
+        </p>
+
+        <hr>
+
+        <h3 id="indicateur-razvan">Indicateur Razvan : Les produits français les mieux vendus</h3>
+        <pre>
+            <code>
+                SELECT Produit.NomProd AS Produit, Fournisseur.Societe AS Fournisseur,
+                SUM(DetailCommande.Quantité * (Produit.CoutAchat * Categorie.CoefMarge)) AS Chiffre_Affaires_FR
+                FROM (((Produit INNER JOIN Fournisseur ON Produit.NoFour = Fournisseur.NoFour)
+                INNER JOIN Pays ON Fournisseur.NoPays = Pays.NoPays)
+                JOIN DetailCommande ON Produit.RefProd = DetailCommande.[Réf Produit])
+                INNER JOIN Categorie ON Produit.CodeCateg = Categorie.CodeCateg
+                WHERE Pays.PaysFR = "France"
+                GROUP BY Produit.NomProd, Fournisseur.Societe
+                ORDER BY SUM(DetailCommande.Quantité * (Produit.CoutAchat * Categorie.CoefMarge)) DESC;</code>
+        </pre>
+        <img src="image/ResultatRazvan.jpg" alt="Résultat Indicateur Razvan" class="image-rapport">
+        <p class="textes">
+            Cette requête a comme objectif de mettre en avant les produits issus de fournisseurs français, afin d’encourager
+            les “circuits courts” et les produits plus locaux pour KDou, c’est-a-dire reduire les intermédiaires et les longs
+            trrajets pour les produits et donc de réduire l’impact environnemental lié aux transports (Importations etc)
+            que peut avoir l’entreprise. Elle permet à KDou de connaître les produits français qui vont lui générer
+            le plus de ventes mais aussi à avoir une image de marque plus éco-reponsable grâce a des partenariats locaux.
+        </p>
+
+        <hr>
+
+        <h3 id="indicateur-dario">Indicateur Dario : Le pourcentage de produits dont le stock est inférieur à un seuil
+            (ici, 10)</h3>
+        <pre>
+            <code>
+                SELECT COUNT(*) AS NbrTotalProduits,(SELECT COUNT(*)
+                FROM Produits
+                WHERE UnitStock < 10) AS NbrProduitsCritiques,
+                (SELECT COUNT(*)
+                FROM Produit
+                WHERE UnitStock < 10) /
+                (SELECT COUNT(*)
+                FROM Produit) * 100 AS PourcentageProduitsCritiques,
+                Round(PourcentageProduitsCritiques, 2) AS PourcentageProduitsCritiquesArrondi
+                FROM Produit;</code>
+        </pre>
+        <img src="image/ResultatDario.png" alt="Résultat Indicateur Dario" class="image-rapport">
+        <p class="textes">
+            Cette indicateur est particulièrement intéressant pour trouver les produits dont le stock va prochainement
+            être épuisé. Dans le cadre où l’entreprise KDou veut optimiser son offre, cet indicateur va lui permettre de
+            pouvoir anticiper les ruptures de stocks et donc, par conséquent, KDou pourra optimiser son réapprovisionnement.
+        </p>
+    </section>
+</main>
+
+<footer>
+    <p class="texte-footer">© 2025 SAE_S1.04/Groupe 110</p>
+</footer>
+
+</body>
+</html>

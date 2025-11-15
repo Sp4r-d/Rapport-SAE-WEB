@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="style.css">
+
+    <title>Mission 1 - Rapport SAE</title>
+</head>
+
+<header>
+    <nav>
+        <div class="menu">
+            <div class="entete">
+                <span>SAE_S1.04</span>
+            </div>
+            <a href="accueil.html">Accueil</a>
+            <a href="mission1.html">Mission 1</a> <a href="mission2.html">Mission 2</a>
+            <a href="mission3.html">Mission 3</a>
+            <a href="conclusion.html">Conclusion</a>
+        </div>
+    </nav>
+</header>
+<body>
+
+<aside class="menu-lateral-page">
+    <h3>Navigation Mission 1</h3>
+    <ul>
+        <li><a href="#contexte">Contexte</a></li>
+        <li><a href="#cles-db">Clés de la base</a></li>
+        <li><a href="#ameliorations">Idées d'amélioration</a></li>
+    </ul>
+</aside>
+
+<main>
+    <section>
+        <h1 class="titre-principal" id="contexte">Le contexte</h1>
+        <p class="textes">
+            KDou a fait appel à
+            notre équipe pour l’accompagner dans l’évolution de son positionnement
+            et de son organisation.
+            Nous devions étudier et exploiter les données fournis dans plusieurs missions pour réfléchir au
+            fonctionnement de l'entreprise KDou pour ensuite proposer des solutions pour permettre à cette
+            entreprise de se donner une image "éco-friendly".
+        </p>
+    </section>
+
+    <section>
+        <h2 class="titres-secondaires" id="cles-db">Les clés de la base de données</h2>
+        <table>
+            <caption class="titre-tableau-mb">Types de clés utilisées dans la base de données</caption>
+            <thead>
+            <tr>
+                <th>Table</th>
+                <th>Clé primaire</th>
+                <th>Clé candidate</th>
+                <th>Clé étrangère</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>Produit</td>
+                <td>Réf Produit</td>
+                <td>Aucune</td>
+                <td>N° Fournisseur + Code Catégorie</td>
+            </tr>
+            <tr>
+                <td>Fournisseur</td>
+                <td>N° Fournisseur</td>
+                <td>Téléphone</td>
+                <td>Aucune</td>
+            </tr>
+            <tr>
+                <td>Catégorie</td>
+                <td>Code Catégorie</td>
+                <td>Nom de catégorie</td>
+                <td>Aucune</td>
+            </tr>
+            <tr>
+                <td>Clientèle</td>
+                <td>Code Client</td>
+                <td>MailCli</td>
+                <td>Aucune</td>
+            </tr>
+            <tr>
+                <td>Commande</td>
+                <td>N°Commande</td>
+                <td>Aucune</td>
+                <td>Code Client</td>
+            </tr>
+            <tr>
+                <td>DetailCommande</td>
+                <td>N°Commande + Réf Produit</td>
+                <td>Aucune</td>
+                <td>N°Commande + Réf produit</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2 class="titres-secondaires" id="ameliorations">Idées d’amélioration concernant l’organisation et/ou la
+            qualité des données</h2>
+        <p class="textes">
+            Pour améliorer l’organisation et la qualité des données, il serait
+            pertinent de normaliser davantage la base de données,
+            en évitant les redondances d’informations entre les différentes tables.
+            La mise en place de contraintes d’intégrité plus strictes, comme les clés étrangères obligatoires,
+            garantirait une meilleure cohérence.
+        </p>
+    </section>
+</main>
+
+<footer>
+    <p class="texte-footer">© 2025 SAE_S1.04/Groupe 110</p>
+</footer>
+
+</body>
+</html>

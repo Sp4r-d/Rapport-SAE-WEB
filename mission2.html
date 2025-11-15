@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+    <title>Mission 2 - Rapport SAE</title>
+</head>
+
+<header>
+    <nav>
+        <div class="menu">
+            <div class="entete">
+                <span>SAE_S1.04</span>
+            </div>
+            <a href="accueil.html">Accueil</a>
+            <a href="mission1.html">Mission 1</a>
+            <a href="mission2.html">Mission 2</a>
+            <a href="mission3.html">Mission 3</a>
+            <a href="conclusion.html">Conclusion</a>
+        </div>
+
+    </nav>
+</header>
+<body>
+
+<aside class="menu-lateral-page">
+    <h3>Navigation Mission 2</h3>
+    <ul>
+        <li><a href="#contexte">Contexte</a></li>
+        <li><a href="#indicateur1">Indicateur 1</a></li>
+        <li><a href="#indicateur2">Indicateur 2</a></li>
+    </ul>
+</aside>
+
+<main>
+    <section>
+        <h1 class="titre-principal" id="contexte">Mission 2 : Exploitation BDD KDou</h1>
+        <p class="textes">
+            L'objectif de la mission 2, est d'exploiter la base de donnée de KDou pour pouvoir proposer des analyses et
+            indicateurs pertinents. Pour cette mission, il a été souhaité que les requêtes soient faites avec le
+            logiciel Low Code d'Access, soit, son interface QBE.
+        </p>
+    </section>
+
+    <section>
+        <h2 class="titres-secondaires" id="indicateur1">Indicateur 1 : Fournisseurs sans produits au catalogue</h2>
+        <br>
+        <h3>Énoncé et interprétation</h3>
+        <p class="textes">
+            Nous voulons savoir s’il y a des fournisseurs qui n’ont pas de produits au catalogue KDou.
+        </p>
+        <ul>
+            <li><strong>Objectif :</strong> L'objectif de cet indicateur est de prendre connaissance des
+            fournisseurs n'ayant pas de produits au catalogue KDou pour pouvoir les retirer de la liste des
+            fournisseurs. En effet, si ces fournisseurs ne proposent rien, il est inutile de garder contact
+            avec eux.
+            </li>
+            <li><strong>Interprétation :</strong> Si il y a bien des fournisseurs sans produits au catalogue, nous les
+            retirerons donc de la base de donnée, comme dis précedemment.</li>
+        </ul>
+
+        <h3>Code SQL</h3>
+        <pre>
+<code>
+    SELECT F.*
+    FROM Fournisseur AS F LEFT JOIN Produit AS P ON F.NoFour=P.NoFour
+    WHERE P.RefProd IS NULL
+    ORDER BY F.NoFour;
+</code>
+        </pre>
+
+        <h3>Résultat</h3>
+
+        <p class="textes">Voici les résultats obtenus sous forme de tableau :</p>
+        <table>
+            <caption class="titre-tableau-mb">Résultat de la requête 1</caption>
+            <thead>
+            <tr>
+                <th>N°</th>
+                <th>Société</th>
+                <th>Contact</th>
+                <th>Ville</th>
+                <th>Pays</th>
+                <th>Téléphone</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>32</td>
+                <td>Sabor do Sul Ltda.</td>
+                <td>Helena Carbo</td>
+                <td>Rio de Janeiro</td>
+                <td>Brésil</td>
+                <td>(11) 309 7634</td>
+            </tr>
+            <tr>
+                <td>36</td>
+                <td>Pacific United Traders Ltd.</td>
+                <td>Charlie Colley</td>
+                <td>Sydney</td>
+                <td>Australie</td>
+                <td>555-8237-2432</td>
+            </tr>
+            <tr>
+                <td>37</td>
+                <td>Ronde du lac</td>
+                <td>Anne Styla</td>
+                <td>Annecy</td>
+                <td>France</td>
+                <td>03.38.76.22.06</td>
+
+            </tr>
+            </tbody>
+        </table>
+
+        <p class="textes">
+            Voici une capture d'écran du résultat, directement depuis Access :
+        </p>
+        <img src="image/resultat_M2J_dario.jpg" alt="Résultat de la requête 1" class="imgM2J">
+
+    </section>
+
+    <hr> <section>
+    <h2 class="titres-secondaires" id="indicateur2">Indicateur 2 : Les catégories de produits vendus par les
+        fournisseurs américains</h2>
+
+    <h3>Énoncé et interprétation</h3>
+    <p class="textes">
+        On veut connaître les catégories de produit vendues par les fournisseurs américains.
+    </p>
+    <ul>
+        <li><strong>Objectif :</strong> L'objectif de cette requête est de prendre conscience de quelles sont les
+            catégories de produits qui sont vendues par les fournisseurs américains.
+        </li>
+        <li><strong>Interprétation :</strong>  Avec le résultat obtenu, nous
+            pourrons faire un point si, par exemple, nous voulons chercher un autre fournisseur américain parce que ceux
+            déjà présents ne vendent pas la catégorie que KDou voudrait.</li>
+    </ul>
+    <h3>Code SQL</h3>
+    <pre>
+<code>
+    SELECT DISTINCT Cat.CodeCateg, Cat.NomCateg
+    FROM (Fournisseur AS F INNER JOIN Produit AS P ON F.NoFour = P.NoFour) INNER JOIN Categorie AS Cat
+    ON P.CodeCateg = Cat.CodeCateg
+    WHERE F.Pays IN ("Etats-Unis","USA","U.S.A.")
+    ORDER BY 1;
+</code>
+        </pre>
+
+    <h3>Résultat</h3>
+    <p class="textes">Voici les résultats obtenus sous forme de tableau :</p>
+    <table>
+        <caption class="titre-tableau-mb">Résultat de la requête 2</caption>
+        <thead>
+        <tr>
+            <th>Code catégorie</th>
+            <th>Nom catégorie</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td>1</td>
+            <td>Boissons</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>Condiments</td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td>Produits secs</td>
+        </tr>
+        <tr>
+            <td>8</td>
+            <td>Poissons et fruits de mer</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p class="textes">
+        Voici une capture d'écran du résultat, directement depuis Access :
+    </p>
+    <img src="image/resultat_M2H_dario.png" alt="Résultat de la requête 1">
+</section>
+
+</main>
+
+<footer>
+    <p class="texte-footer">© 2025 SAE_S1.04/Groupe 110</p>
+</footer>
+
+</body>
+</html>
